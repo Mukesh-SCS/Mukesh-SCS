@@ -1,1452 +1,365 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="light">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mukesh Mani Tripathi | AI &amp; Embedded Systems Engineer</title>
-    <meta name="description" content="Portfolio of Mukesh Mani Tripathi - AI and Embedded Systems Engineer specializing in robotics, embodied AI, computer vision, automotive embedded software, and cybersecurity.">
-    <meta name="author" content="Mukesh Mani Tripathi">
-    <meta property="og:title" content="Mukesh Mani Tripathi | AI &amp; Embedded Systems Engineer">
-    <meta property="og:description" content="Robotics, embodied AI, embedded systems, and cybersecurity - research, engineering, and projects.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://mukesh-scs.github.io/">
-    <meta name="twitter:card" content="summary">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        /* ===== CSS Variables ===== */
-        :root {
-            --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-            --font-serif: 'Source Serif 4', Georgia, serif;
-            --primary: #2563eb;
-            --primary-hover: #1d4ed8;
-            --accent: #0d9488;
-            --bg: #f8fafc;
-            --bg-elevated: #ffffff;
-            --bg-muted: #f1f5f9;
-            --text: #0f172a;
-            --text-muted: #64748b;
-            --border: #e2e8f0;
-            --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-            --shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.06);
-            --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.06);
-            --radius: 12px;
-            --radius-lg: 16px;
-            --nav-height: 64px;
-            --max-width: 1100px;
-            --transition: 0.2s ease;
-        }
-
-        [data-theme="dark"] {
-            --primary: #3b82f6;
-            --primary-hover: #60a5fa;
-            --accent: #2dd4bf;
-            --bg: #0f172a;
-            --bg-elevated: #1e293b;
-            --bg-muted: #334155;
-            --text: #f1f5f9;
-            --text-muted: #94a3b8;
-            --border: #334155;
-            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
-            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.25);
-            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
-        }
-
-        /* ===== Reset & Base ===== */
-        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: calc(var(--nav-height) + 16px);
-        }
-
-        body {
-            font-family: var(--font-sans);
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.65;
-            font-size: 1rem;
-            transition: background var(--transition), color var(--transition);
-        }
-
-        img { max-width: 100%; height: auto; }
-
-        a { color: var(--primary); text-decoration: none; }
-        a:hover { color: var(--primary-hover); }
-
-        :focus-visible {
-            outline: 2px solid var(--primary);
-            outline-offset: 2px;
-        }
-
-        .skip-link {
-            position: absolute;
-            top: -100px;
-            left: 16px;
-            z-index: 10000;
-            padding: 10px 16px;
-            background: var(--primary);
-            color: #fff;
-            border-radius: var(--radius);
-            font-weight: 600;
-        }
-        .skip-link:focus { top: 16px; }
-
-        /* ===== Scroll Progress ===== */
-        .scroll-progress {
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 3px;
-            width: 0%;
-            background: linear-gradient(90deg, var(--primary), var(--accent));
-            z-index: 10001;
-            transition: width 0.1s linear;
-        }
-
-        /* ===== Navbar ===== */
-        .navbar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: var(--nav-height);
-            background: color-mix(in srgb, var(--bg-elevated) 92%, transparent);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
-            z-index: 1000;
-            transition: background var(--transition), border-color var(--transition);
-        }
-
-        .navbar-inner {
-            max-width: var(--max-width);
-            margin: 0 auto;
-            padding: 0 24px;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-        }
-
-        .nav-brand {
-            font-weight: 700;
-            font-size: 1.05rem;
-            color: var(--text);
-            white-space: nowrap;
-        }
-        .nav-brand span { color: var(--primary); }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--text-muted);
-            font-size: 0.875rem;
-            font-weight: 500;
-            padding: 8px 12px;
-            border-radius: 8px;
-            transition: color var(--transition), background var(--transition);
-        }
-
-        .nav-links a:hover,
-        .nav-links a.active {
-            color: var(--primary);
-            background: color-mix(in srgb, var(--primary) 10%, transparent);
-        }
-
-        .nav-actions {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .icon-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 40px;
-            height: 40px;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            background: var(--bg-elevated);
-            color: var(--text);
-            cursor: pointer;
-            transition: background var(--transition), border-color var(--transition);
-        }
-        .icon-btn:hover { background: var(--bg-muted); }
-
-        .menu-toggle {
-            display: none;
-        }
-
-        /* ===== Buttons ===== */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 12px 22px;
-            font-size: 0.9375rem;
-            font-weight: 600;
-            border-radius: 10px;
-            border: none;
-            cursor: pointer;
-            transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
-            text-decoration: none;
-        }
-        .btn:hover { transform: translateY(-1px); }
-        .btn:active { transform: translateY(0); }
-
-        .btn-primary {
-            background: var(--primary);
-            color: #fff;
-            box-shadow: var(--shadow-sm);
-        }
-        .btn-primary:hover { background: var(--primary-hover); color: #fff; }
-
-        .btn-secondary {
-            background: var(--bg-elevated);
-            color: var(--text);
-            border: 1px solid var(--border);
-        }
-        .btn-secondary:hover { background: var(--bg-muted); color: var(--text); }
-
-        .btn-ghost {
-            background: transparent;
-            color: var(--primary);
-            border: 1px solid var(--primary);
-        }
-        .btn-ghost:hover { background: color-mix(in srgb, var(--primary) 10%, transparent); color: var(--primary); }
-
-        .btn-sm {
-            padding: 8px 14px;
-            font-size: 0.8125rem;
-        }
-
-        /* ===== Layout ===== */
-        .container {
-            max-width: var(--max-width);
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        section {
-            padding: 80px 0;
-        }
-
-        .section-header {
-            margin-bottom: 40px;
-        }
-
-        .section-label {
-            display: block;
-            font-size: 0.8125rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--primary);
-            margin-bottom: 8px;
-        }
-
-        .section-title {
-            font-family: var(--font-serif);
-            font-size: clamp(1.75rem, 4vw, 2.25rem);
-            font-weight: 700;
-            color: var(--text);
-            line-height: 1.2;
-        }
-
-        /* ===== Reveal Animation ===== */
-        .reveal {
-            opacity: 0;
-            transform: translateY(24px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            .reveal { opacity: 1; transform: none; transition: none; }
-            .btn:hover { transform: none; }
-        }
-
-        /* ===== Hero ===== */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            padding-top: var(--nav-height);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background:
-                radial-gradient(ellipse 80% 50% at 50% -20%, color-mix(in srgb, var(--primary) 12%, transparent), transparent),
-                radial-gradient(ellipse 60% 40% at 100% 50%, color-mix(in srgb, var(--accent) 8%, transparent), transparent);
-            pointer-events: none;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 1;
-            padding: 48px 0;
-        }
-
-        .hero-greeting {
-            font-size: 0.9375rem;
-            font-weight: 500;
-            color: var(--text-muted);
-            margin-bottom: 12px;
-        }
-
-        .hero h1 {
-            font-family: var(--font-serif);
-            font-size: clamp(2.25rem, 6vw, 3.5rem);
-            font-weight: 700;
-            line-height: 1.15;
-            margin-bottom: 12px;
-            color: var(--text);
-        }
-
-        .hero-title {
-            font-size: clamp(1.125rem, 2.5vw, 1.375rem);
-            font-weight: 600;
-            color: var(--primary);
-            margin-bottom: 20px;
-        }
-
-        .hero-statement {
-            font-size: 1.0625rem;
-            color: var(--text-muted);
-            max-width: 640px;
-            margin-bottom: 32px;
-            line-height: 1.75;
-        }
-
-        .hero-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .hero-meta {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            margin-top: 40px;
-            font-size: 0.875rem;
-            color: var(--text-muted);
-        }
-
-        .hero-meta span,
-        .hero-meta a {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--text-muted);
-        }
-        .hero-meta a:hover { color: var(--primary); }
-
-        /* ===== About ===== */
-        .about-card {
-            background: var(--bg-elevated);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-lg);
-            padding: 32px;
-            box-shadow: var(--shadow);
-            font-size: 1.0625rem;
-            line-height: 1.8;
-            color: var(--text-muted);
-        }
-        .about-card strong { color: var(--text); }
-
-        /* ===== Timeline ===== */
-        .timeline {
-            position: relative;
-            padding-left: 32px;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 7px;
-            top: 8px;
-            bottom: 8px;
-            width: 2px;
-            background: var(--border);
-        }
-
-        .timeline-item {
-            position: relative;
-            padding-bottom: 36px;
-        }
-        .timeline-item:last-child { padding-bottom: 0; }
-
-        .timeline-dot {
-            position: absolute;
-            left: -32px;
-            top: 6px;
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            background: var(--bg-elevated);
-            border: 3px solid var(--primary);
-            z-index: 1;
-        }
-
-        .timeline-card {
-            background: var(--bg-elevated);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 24px;
-            box-shadow: var(--shadow-sm);
-            transition: box-shadow var(--transition), border-color var(--transition);
-        }
-        .timeline-card:hover {
-            box-shadow: var(--shadow);
-            border-color: color-mix(in srgb, var(--primary) 30%, var(--border));
-        }
-
-        .timeline-date {
-            font-size: 0.8125rem;
-            font-weight: 600;
-            color: var(--primary);
-            margin-bottom: 6px;
-        }
-
-        .timeline-role {
-            font-size: 1.125rem;
-            font-weight: 700;
-            color: var(--text);
-            margin-bottom: 4px;
-        }
-
-        .timeline-org {
-            font-size: 0.9375rem;
-            color: var(--text-muted);
-            margin-bottom: 12px;
-        }
-
-        .timeline-card ul {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-        }
-
-        .timeline-card li {
-            position: relative;
-            padding-left: 18px;
-            margin-bottom: 8px;
-            font-size: 0.9375rem;
-            color: var(--text-muted);
-            line-height: 1.6;
-        }
-        .timeline-card li:last-child { margin-bottom: 0; }
-
-        .timeline-card li::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0.55em;
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--accent);
-        }
-
-        .timeline-badge {
-            display: inline-block;
-            font-size: 0.75rem;
-            font-weight: 600;
-            padding: 3px 10px;
-            border-radius: 999px;
-            background: color-mix(in srgb, var(--accent) 15%, transparent);
-            color: var(--accent);
-            margin-left: 8px;
-            vertical-align: middle;
-        }
-
-        [data-theme="dark"] .timeline-badge {
-            color: var(--accent);
-        }
-
-        /* ===== Publication ===== */
-        .publication-card {
-            background: var(--bg-elevated);
-            border: 1px solid var(--border);
-            border-left: 4px solid var(--primary);
-            border-radius: var(--radius);
-            padding: 28px;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .publication-status {
-            display: inline-block;
-            font-size: 0.75rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            padding: 4px 10px;
-            border-radius: 6px;
-            background: color-mix(in srgb, var(--primary) 12%, transparent);
-            color: var(--primary);
-            margin-bottom: 12px;
-        }
-
-        .publication-title {
-            font-family: var(--font-serif);
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--text);
-            margin-bottom: 10px;
-            line-height: 1.4;
-        }
-
-        .publication-meta {
-            font-size: 0.9375rem;
-            color: var(--text-muted);
-        }
-
-        .publication-authors { margin-bottom: 6px; }
-
-        /* ===== Skills ===== */
-        .skills-filters {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 28px;
-        }
-
-        .filter-btn {
-            padding: 8px 16px;
-            font-size: 0.875rem;
-            font-weight: 500;
-            border: 1px solid var(--border);
-            border-radius: 999px;
-            background: var(--bg-elevated);
-            color: var(--text-muted);
-            cursor: pointer;
-            transition: all var(--transition);
-        }
-
-        .filter-btn:hover {
-            border-color: var(--primary);
-            color: var(--primary);
-        }
-
-        .filter-btn.active {
-            background: var(--primary);
-            border-color: var(--primary);
-            color: #fff;
-        }
-
-        .skills-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .skill-badge {
-            padding: 10px 16px;
-            font-size: 0.875rem;
-            font-weight: 500;
-            background: var(--bg-elevated);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            color: var(--text);
-            transition: opacity 0.25s ease, transform 0.25s ease, border-color var(--transition);
-        }
-
-        .skill-badge:hover {
-            border-color: var(--primary);
-            transform: translateY(-2px);
-        }
-
-        .skill-badge.hidden {
-            display: none;
-        }
-
-        .skill-badge[data-category]::after {
-            content: attr(data-category-label);
-            display: block;
-            font-size: 0.6875rem;
-            color: var(--text-muted);
-            margin-top: 2px;
-            font-weight: 400;
-        }
-
-        #skillsGrid[data-active-filter="all"] .skill-badge::after {
-            display: none;
-        }
-
-        /* ===== Projects ===== */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 24px;
-        }
-
-        .project-card {
-            background: var(--bg-elevated);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-lg);
-            padding: 28px;
-            display: flex;
-            flex-direction: column;
-            box-shadow: var(--shadow-sm);
-            transition: box-shadow var(--transition), transform var(--transition), border-color var(--transition);
-        }
-
-        .project-card:hover {
-            box-shadow: var(--shadow-lg);
-            transform: translateY(-4px);
-            border-color: color-mix(in srgb, var(--primary) 25%, var(--border));
-        }
-
-        .project-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-bottom: 14px;
-        }
-
-        .project-tag {
-            font-size: 0.75rem;
-            font-weight: 500;
-            padding: 4px 10px;
-            border-radius: 6px;
-            background: var(--bg-muted);
-            color: var(--text-muted);
-        }
-
-        .project-card h3 {
-            font-size: 1.125rem;
-            font-weight: 700;
-            color: var(--text);
-            margin-bottom: 12px;
-            line-height: 1.35;
-        }
-
-        .project-card p,
-        .project-card li {
-            font-size: 0.9375rem;
-            color: var(--text-muted);
-            line-height: 1.65;
-        }
-
-        .project-card ul {
-            list-style: none;
-            margin: 0 0 20px;
-            padding: 0;
-            flex-grow: 1;
-        }
-
-        .project-card li {
-            position: relative;
-            padding-left: 16px;
-            margin-bottom: 8px;
-        }
-
-        .project-card li::before {
-            content: '›';
-            position: absolute;
-            left: 0;
-            color: var(--primary);
-            font-weight: 700;
-        }
-
-        .project-actions {
-            margin-top: auto;
-            padding-top: 8px;
-        }
-
-        /* ===== Certifications ===== */
-        .cert-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 16px;
-        }
-
-        .cert-card {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding: 20px 24px;
-            background: var(--bg-elevated);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow-sm);
-            transition: box-shadow var(--transition);
-        }
-        .cert-card:hover { box-shadow: var(--shadow); }
-
-        .cert-icon {
-            width: 44px;
-            height: 44px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: color-mix(in srgb, var(--primary) 12%, transparent);
-            color: var(--primary);
-            border-radius: 10px;
-            font-size: 1.125rem;
-            flex-shrink: 0;
-        }
-
-        .cert-name {
-            font-weight: 600;
-            color: var(--text);
-            font-size: 0.9375rem;
-        }
-
-        .cert-status {
-            margin-left: auto;
-            font-size: 0.75rem;
-            font-weight: 600;
-            padding: 4px 10px;
-            border-radius: 999px;
-            background: color-mix(in srgb, var(--accent) 15%, transparent);
-            color: var(--accent);
-            flex-shrink: 0;
-        }
-
-        /* ===== Contact ===== */
-        .contact-section {
-            background: var(--bg-muted);
-            border-top: 1px solid var(--border);
-        }
-
-        [data-theme="dark"] .contact-section {
-            background: color-mix(in srgb, var(--bg-elevated) 50%, var(--bg));
-        }
-
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 16px;
-        }
-
-        .contact-card {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            padding: 24px;
-            background: var(--bg-elevated);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            transition: border-color var(--transition), box-shadow var(--transition);
-            color: var(--text);
-        }
-
-        .contact-card:hover {
-            border-color: var(--primary);
-            box-shadow: var(--shadow);
-            color: var(--text);
-        }
-
-        .contact-card i {
-            width: 44px;
-            height: 44px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: color-mix(in srgb, var(--primary) 12%, transparent);
-            color: var(--primary);
-            border-radius: 10px;
-            font-size: 1.125rem;
-        }
-
-        .contact-label {
-            font-size: 0.75rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--text-muted);
-            margin-bottom: 2px;
-        }
-
-        .contact-value {
-            font-weight: 600;
-            font-size: 0.9375rem;
-            word-break: break-word;
-        }
-
-        /* ===== Footer ===== */
-        footer {
-            padding: 24px;
-            text-align: center;
-            font-size: 0.875rem;
-            color: var(--text-muted);
-            border-top: 1px solid var(--border);
-        }
-
-        /* ===== Back to Top ===== */
-        .back-to-top {
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            width: 48px;
-            height: 48px;
-            border-radius: 12px;
-            background: var(--primary);
-            color: #fff;
-            border: none;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.125rem;
-            box-shadow: var(--shadow-lg);
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(12px);
-            transition: opacity var(--transition), visibility var(--transition), transform var(--transition), background var(--transition);
-            z-index: 999;
-        }
-
-        .back-to-top.visible {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-        }
-
-        .back-to-top:hover { background: var(--primary-hover); }
-
-        /* ===== Mobile Nav ===== */
-        @media (max-width: 900px) {
-            .menu-toggle { display: inline-flex; }
-
-            .nav-links {
-                position: fixed;
-                top: var(--nav-height);
-                left: 0;
-                right: 0;
-                background: var(--bg-elevated);
-                border-bottom: 1px solid var(--border);
-                flex-direction: column;
-                align-items: stretch;
-                padding: 16px;
-                gap: 4px;
-                transform: translateY(-100%);
-                opacity: 0;
-                visibility: hidden;
-                transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s;
-                box-shadow: var(--shadow-lg);
-            }
-
-            .nav-links.open {
-                transform: translateY(0);
-                opacity: 1;
-                visibility: visible;
-            }
-
-            .nav-links a {
-                padding: 14px 16px;
-                font-size: 1rem;
-            }
-
-            section { padding: 56px 0; }
-
-            .hero-actions { flex-direction: column; }
-            .hero-actions .btn { width: 100%; }
-        }
-
-        @media (max-width: 480px) {
-            .container { padding: 0 16px; }
-            .navbar-inner { padding: 0 16px; }
-            .timeline { padding-left: 24px; }
-            .timeline-dot { left: -24px; }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mukesh Mani Tripathi | Robotics, Computer Vision &amp; Embedded Systems</title>
+  <meta name="description" content="Research and software by Mukesh Mani Tripathi, a graduate researcher at Towson University. Explore publications on robotic repair, language model runtimes and AI security.">
+  <meta name="author" content="Mukesh Mani Tripathi">
+  <meta name="theme-color" content="#090b0e">
+  <link rel="canonical" href="https://mukesh-scs.github.io/Mukesh-SCS/">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mukesh-scs.github.io/Mukesh-SCS/">
+  <meta property="og:title" content="Mukesh Mani Tripathi | Robotics &amp; Computer Vision">
+  <meta property="og:description" content="Robotic repair, language model runtimes and AI security. Publications, preprints and related code.">
+  <meta property="og:image" content="https://mukesh-scs.github.io/Mukesh-SCS/assets/manipulator.webp">
+  <meta property="og:image:alt" content="An illustration of a robotic gripper above a glowing orange cube">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/fonts/DMSans_700Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/manipulator.webp" as="image">
+  <link rel="stylesheet" href="assets/site.css">
+  <script>
+    document.documentElement.classList.add('js');
+    try { if(localStorage.getItem('mmt-theme')==='light') document.documentElement.dataset.theme='light'; } catch {}
+  </script>
+  <script defer src="assets/site.js"></script>
+  <script type="application/ld+json">
+    {
+      "@context":"https://schema.org",
+      "@type":"Person",
+      "name":"Mukesh Mani Tripathi",
+      "url":"https://mukesh-scs.github.io/Mukesh-SCS/",
+      "jobTitle":"Research Assistant",
+      "affiliation":{"@type":"CollegeOrUniversity","name":"Towson University"},
+      "sameAs":["https://github.com/Mukesh-SCS","https://scholar.google.com/citations?user=SgRFtpcAAAAJ&hl=en","https://www.linkedin.com/in/mukesh-mani-tripathi/"],
+      "knowsAbout":["Robotics","Computer vision","Language model runtimes","Embedded software","AI security"]
+    }
+  </script>
 </head>
 <body>
-    <a href="#home" class="skip-link">Skip to main content</a>
-    <div class="scroll-progress" id="scrollProgress" role="progressbar" aria-label="Page scroll progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
-
-    <!-- Navbar -->
-    <header class="navbar" role="banner">
-        <div class="navbar-inner">
-            <a href="#home" class="nav-brand" aria-label="Mukesh Mani Tripathi home">Mukesh Mani <span>Tripathi</span></a>
-
-            <nav aria-label="Main navigation">
-                <ul class="nav-links" id="navLinks">
-                    <li><a href="#home" class="nav-link active">Home</a></li>
-                    <li><a href="#about" class="nav-link">About</a></li>
-                    <li><a href="#experience" class="nav-link">Experience</a></li>
-                    <li><a href="#education" class="nav-link">Education</a></li>
-                    <li><a href="#publications" class="nav-link">Publications</a></li>
-                    <li><a href="#skills" class="nav-link">Skills</a></li>
-                    <li><a href="#projects" class="nav-link">Projects</a></li>
-                    <li><a href="#certifications" class="nav-link">Certifications</a></li>
-                    <li><a href="#contact" class="nav-link">Contact</a></li>
-                </ul>
-            </nav>
-
-            <div class="nav-actions">
-                <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" aria-pressed="false">
-                    <i class="fas fa-moon" id="themeIcon" aria-hidden="true"></i>
-                </button>
-                <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
-                    <i class="fas fa-bars" aria-hidden="true"></i>
-                </button>
-            </div>
+<a class="skip" href="#main-content">Skip to content</a>
+<svg class="symbols" width="0" height="0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 104 32">
+    <g transform="translate(6 2) skewX(-10)" fill="currentColor" stroke="none">
+      <path id="m" d="M0 28V0H7L15 13 23 0H30V28H22.5V12.2L15.4 23.5H14.5L7.5 12.2V28Z"/>
+      <use href="#m" x="33"/>
+      <path d="M65.5 0H91V6.8H82.2V28H74.3V6.8H65.5Z"/>
+    </g>
+    <circle cx="94" cy="26" r="4.3" fill="#ff793f" stroke="none"/>
+  </symbol>
+  <symbol id="i-github" viewBox="0 0 24 24">
+    <path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.8-.25.8-.56v-2.17c-3.25.7-3.94-1.39-3.94-1.39-.52-1.35-1.29-1.71-1.29-1.71-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.19 1.78 1.19 1.04 1.8 2.73 1.28 3.4.98.1-.76.41-1.28.74-1.58-2.59-.29-5.31-1.29-5.31-5.75 0-1.27.46-2.31 1.21-3.13-.12-.29-.53-1.47.12-3.08 0 0 .98-.32 3.21 1.19a11.06 11.06 0 0 1 5.85 0c2.23-1.51 3.21-1.19 3.21-1.19.65 1.61.24 2.79.12 3.08.75.82 1.2 1.86 1.2 3.13 0 4.47-2.73 5.45-5.33 5.74.42.36.79 1.08.79 2.18v3.21c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+  </symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24">
+    <path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3 1.5h18A1.5 1.5 0 0 1 22.5 3v18a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 21V3A1.5 1.5 0 0 1 3 1.5Zm1.6 7.9v10h3.1v-10ZM6.15 4.3a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6ZM9.7 9.4v10h3.1v-5c0-1.5.28-2.6 1.89-2.6 1.57 0 1.63 1.47 1.63 2.7v4.9h3.1v-5.5c0-2.7-.56-4.75-3.71-4.75a3.23 3.23 0 0 0-2.99 1.65h-.04V9.4Z"/>
+  </symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="m1 9 11-5 11 5-11 5zM5 11v6c4 3 10 3 14 0v-6M22 10v7"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 1v2.4M12 20.6V23M1 12h2.4m17.2 0H23M4.2 4.2 6 6m12 12 1.8 1.8m0-15.6L18 6M6 18l-1.8 1.8"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 15A9.2 9.2 0 0 1 9 3.5 9 9 0 1 0 20.5 15Z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-4"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.8"/><path d="m3.5 6.5 8.5 6.3 8.5-6.3"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4.5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v9.5A1.5 1.5 0 0 0 4 15h.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="i-paper" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM13.5 3v5.5H19M8.5 12H15m-6.5 4H15"/></symbol>
+</svg>
+<header class="head">
+  <div class="wrap bar">
+    <a href="#home" class="brand" aria-label="Mukesh Mani Tripathi home"><svg aria-hidden="true"><use href="#logo"/></svg></a>
+    <nav id="nav" aria-label="Main">
+      <a href="#home" aria-current="location">Home</a>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="utilities">
+      <button id="theme" class="icon-button js-only" aria-label="Use light theme" title="Use light theme"><svg aria-hidden="true" class="icon"><use href="#i-sun"/></svg></button>
+      <a class="button resume" href="tripathimukeshmani_resume.pdf" download><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Resume</a>
+      <button class="icon-button" id="menu" aria-label="Open navigation" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true" class="icon"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main-content">
+  <section id="home" class="hero" aria-labelledby="hero-title">
+    <div class="wrap lead">
+      <div class="intro" id="about">
+        <p class="kicker">Robotics &amp; AI Researcher</p>
+        <h1 id="hero-title">Mukesh Mani<br>Tripathi<span>.</span></h1>
+        <p class="bio">I research robotic repair and AI security at <strong>Towson University</strong>. Previously, I developed embedded software for John Deere construction equipment.</p>
+        <div class="actions">
+          <a class="button primary" href="#research">Explore research</a>
+          <a class="button outline" href="#contact"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Get in touch</a>
         </div>
-    </header>
-
-    <main id="main-content">
-        <!-- Hero -->
-        <section class="hero" id="home" aria-labelledby="hero-heading">
-            <div class="container hero-content reveal">
-                <p class="hero-greeting">Hello, I'm</p>
-                <h1 id="hero-heading">Mukesh Mani Tripathi</h1>
-                <p class="hero-title">AI &amp; Embedded Systems Engineer</p>
-                <p class="hero-statement">
-                    I work on intelligent systems at the intersection of <strong>robotics</strong>, <strong>embodied AI</strong>,
-                    <strong>embedded software</strong>, and <strong>cybersecurity</strong> -  with experience in perception pipelines, vision-language-action research, automotive control software, and secure engineering practices.
-                </p>
-                <div class="hero-actions">
-                    <a href="tripathimukeshmani_resume.pdf" class="btn btn-primary" download aria-label="Download resume PDF">
-                        <i class="fas fa-download" aria-hidden="true"></i> Download Resume
-                    </a>
-                    <a href="#projects" class="btn btn-secondary">
-                        <i class="fas fa-folder-open" aria-hidden="true"></i> View Projects
-                    </a>
-                    <a href="#contact" class="btn btn-ghost">
-                        <i class="fas fa-envelope" aria-hidden="true"></i> Contact Me
-                    </a>
-                </div>
-                <div class="hero-meta">
-                    <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Towson, MD</span>
-                    <a href="mailto:mtripat1@students.towson.edu"><i class="fas fa-envelope" aria-hidden="true"></i> mtripat1@students.towson.edu</a>
-                    <span><i class="fas fa-phone" aria-hidden="true"></i> 608-778-9107</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- About -->
-        <section id="about" aria-labelledby="about-heading">
-            <div class="container">
-                <header class="section-header reveal">
-                    <span class="section-label">About</span>
-                    <h2 class="section-title" id="about-heading">Summary</h2>
-                </header>
-                <div class="about-card reveal">
-                    <p>
-                        AI and Embedded Systems Engineer with experience in robotics, embodied AI, computer vision, and
-                        automotive embedded software. Previously worked at RFA Engineering on embedded control systems for
-                        John Deere machinery using C/C++, MATLAB, and hardware-in-the-loop testing. Currently conducting
-                        research at Towson University on robotic repair systems, perception pipelines, and vision-language-action
-                        frameworks for manipulation tasks.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Experience -->
-        <section id="experience" aria-labelledby="experience-heading">
-            <div class="container">
-                <header class="section-header reveal">
-                    <span class="section-label">Career</span>
-                    <h2 class="section-title" id="experience-heading">Professional Experience</h2>
-                </header>
-                <div class="timeline reveal">
-                    <article class="timeline-item">
-                        <div class="timeline-dot" aria-hidden="true"></div>
-                        <div class="timeline-card">
-                            <p class="timeline-date">Jan 2025 – Present</p>
-                            <h3 class="timeline-role">Research Assistant</h3>
-                            <p class="timeline-org">Towson University, School of Emerging Technologies</p>
-                            <ul>
-                                <li>Conduct research on embodied AI systems for robotic repair and manipulation tasks.</li>
-                                <li>Developed computer vision pipelines for structural damage detection and robotic perception using PyTorch and OpenCV.</li>
-                                <li>Built synthetic datasets and automated annotation workflows for robotic repair planning.</li>
-                                <li>Integrated perception outputs with robotic simulation environments for manipulation and task execution.</li>
-                                <li>Worked on multimodal vision-language-action frameworks for robotic furniture repair research.</li>
-                            </ul>
-                        </div>
-                    </article>
-
-                    <article class="timeline-item">
-                        <div class="timeline-dot" aria-hidden="true"></div>
-                        <div class="timeline-card">
-                            <p class="timeline-date">May 2026 – Aug 2026</p>
-                            <h3 class="timeline-role">Application Development Intern</h3>
-                            <p class="timeline-org">Erewhon Life Sciences · Remote, Baltimore, Maryland</p>
-                            <ul>
-                                <li>Assisted in the design, development, testing, and maintenance of software applications for healthcare and life science projects.</li>
-                                <li>Collaborated with development teams on feature implementation, debugging, and application testing.</li>
-                                <li>Wrote maintainable application code following software engineering best practices.</li>
-                                <li>Participated in technical reviews, troubleshooting, and project progress meetings.</li>
-                            </ul>
-                        </div>
-                    </article>
-
-                    <article class="timeline-item">
-                        <div class="timeline-dot" aria-hidden="true"></div>
-                        <div class="timeline-card">
-                            <p class="timeline-date">Jun 2023 – Dec 2024</p>
-                            <h3 class="timeline-role">Embedded Software Engineer</h3>
-                            <p class="timeline-org">RFA Engineering (Client: John Deere)</p>
-                            <ul>
-                                <li>Developed embedded control software for construction machinery using C, C++, MATLAB, and Simulink.</li>
-                                <li>Implemented Blade Control, Grade Control, and IMU calibration features for machine automation systems.</li>
-                                <li>Built and maintained Jenkins CI pipelines for automated software builds and validation.</li>
-                                <li>Performed debugging and validation using hardware-in-the-loop systems and vehicle simulators.</li>
-                                <li>Supported migration of embedded software pipelines across infrastructure environments.</li>
-                            </ul>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- Education -->
-        <section id="education" aria-labelledby="education-heading">
-            <div class="container">
-                <header class="section-header reveal">
-                    <span class="section-label">Academics</span>
-                    <h2 class="section-title" id="education-heading">Education</h2>
-                </header>
-                <div class="timeline reveal">
-                    <article class="timeline-item">
-                        <div class="timeline-dot" aria-hidden="true"></div>
-                        <div class="timeline-card">
-                            <p class="timeline-date">Expected May 2027</p>
-                            <h3 class="timeline-role">Master of Science in Computer Science (Cybersecurity)</h3>
-                            <p class="timeline-org">Towson University, Towson, MD</p>
-                        </div>
-                    </article>
-                    <article class="timeline-item">
-                        <div class="timeline-dot" aria-hidden="true"></div>
-                        <div class="timeline-card">
-                            <p class="timeline-date">May 2023</p>
-                            <h3 class="timeline-role">Bachelor of Science in Computer Science</h3>
-                            <p class="timeline-org">University of Wisconsin–Platteville, Platteville, WI</p>
-                        </div>
-                    </article>
-                    <article class="timeline-item">
-                        <div class="timeline-dot" aria-hidden="true"></div>
-                        <div class="timeline-card">
-                            <p class="timeline-date">May 2021</p>
-                            <h3 class="timeline-role">Associate of Science</h3>
-                            <p class="timeline-org">North Lake College, Irving, TX</p>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- Publications -->
-        <section id="publications" aria-labelledby="publications-heading">
-            <div class="container">
-                <header class="section-header reveal">
-                    <span class="section-label">Research</span>
-                    <h2 class="section-title" id="publications-heading">Research Publications</h2>
-                </header>
-                <article class="publication-card reveal">
-                    <span class="publication-status">To appear</span>
-                    <h3 class="publication-title">Repair2Skill: A Vision-Language-Action Framework for Robotic Furniture Repair</h3>
-                    <div class="publication-meta">
-                        <p class="publication-authors">Tripathi, M. M., Xin, H., Li, Q.</p>
-                        <p>AAAI Spring Symposium, April 2026</p>
-                        <p>Affiliation: Towson University</p>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <!-- Skills -->
-        <section id="skills" aria-labelledby="skills-heading">
-            <div class="container">
-                <header class="section-header reveal">
-                    <span class="section-label">Expertise</span>
-                    <h2 class="section-title" id="skills-heading">Technical Skills</h2>
-                </header>
-                <div class="reveal">
-                    <div class="skills-filters" role="tablist" aria-label="Filter skills by category">
-                        <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true" aria-controls="skillsGrid">All</button>
-                        <button type="button" class="filter-btn" data-filter="programming" role="tab" aria-selected="false" aria-controls="skillsGrid">Programming</button>
-                        <button type="button" class="filter-btn" data-filter="ai-robotics" role="tab" aria-selected="false" aria-controls="skillsGrid">AI / Robotics</button>
-                        <button type="button" class="filter-btn" data-filter="embedded" role="tab" aria-selected="false" aria-controls="skillsGrid">Embedded Systems</button>
-                        <button type="button" class="filter-btn" data-filter="tools" role="tab" aria-selected="false" aria-controls="skillsGrid">Tools</button>
-                        <button type="button" class="filter-btn" data-filter="cybersecurity" role="tab" aria-selected="false" aria-controls="skillsGrid">Cybersecurity</button>
-                    </div>
-                    <div class="skills-grid" id="skillsGrid" role="tabpanel" data-active-filter="all">
-                        <span class="skill-badge" data-category="programming" data-category-label="Programming">Python</span>
-                        <span class="skill-badge" data-category="programming" data-category-label="Programming">C</span>
-                        <span class="skill-badge" data-category="programming" data-category-label="Programming">C++</span>
-                        <span class="skill-badge" data-category="programming" data-category-label="Programming">MATLAB</span>
-                        <span class="skill-badge" data-category="programming" data-category-label="Programming">JavaScript</span>
-                        <span class="skill-badge" data-category="programming" data-category-label="Programming">Bash</span>
-                        <span class="skill-badge" data-category="ai-robotics" data-category-label="AI / Robotics">PyTorch</span>
-                        <span class="skill-badge" data-category="ai-robotics" data-category-label="AI / Robotics">OpenCV</span>
-                        <span class="skill-badge" data-category="ai-robotics" data-category-label="AI / Robotics">Computer Vision</span>
-                        <span class="skill-badge" data-category="ai-robotics" data-category-label="AI / Robotics">Embodied AI</span>
-                        <span class="skill-badge" data-category="ai-robotics" data-category-label="AI / Robotics">Robotic Simulation</span>
-                        <span class="skill-badge" data-category="embedded" data-category-label="Embedded Systems">CAN</span>
-                        <span class="skill-badge" data-category="embedded" data-category-label="Embedded Systems">J1939</span>
-                        <span class="skill-badge" data-category="embedded" data-category-label="Embedded Systems">SPI</span>
-                        <span class="skill-badge" data-category="embedded" data-category-label="Embedded Systems">I2C</span>
-                        <span class="skill-badge" data-category="embedded" data-category-label="Embedded Systems">MQTT</span>
-                        <span class="skill-badge" data-category="embedded" data-category-label="Embedded Systems">Hardware-in-the-loop Testing</span>
-                        <span class="skill-badge" data-category="tools" data-category-label="Tools">Git</span>
-                        <span class="skill-badge" data-category="tools" data-category-label="Tools">GitHub</span>
-                        <span class="skill-badge" data-category="tools" data-category-label="Tools">Jenkins</span>
-                        <span class="skill-badge" data-category="tools" data-category-label="Tools">CMake</span>
-                        <span class="skill-badge" data-category="tools" data-category-label="Tools">GNU Make</span>
-                        <span class="skill-badge" data-category="tools" data-category-label="Tools">Linux</span>
-                        <span class="skill-badge" data-category="cybersecurity" data-category-label="Cybersecurity">Wireshark</span>
-                        <span class="skill-badge" data-category="cybersecurity" data-category-label="Cybersecurity">Nmap</span>
-                        <span class="skill-badge" data-category="cybersecurity" data-category-label="Cybersecurity">Nessus</span>
-                        <span class="skill-badge" data-category="cybersecurity" data-category-label="Cybersecurity">Burp Suite</span>
-                        <span class="skill-badge" data-category="cybersecurity" data-category-label="Cybersecurity">OpenVAS</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects -->
-        <section id="projects" aria-labelledby="projects-heading">
-            <div class="container">
-                <header class="section-header reveal">
-                    <span class="section-label">Work</span>
-                    <h2 class="section-title" id="projects-heading">Projects</h2>
-                </header>
-                <div class="projects-grid">
-                    <article class="project-card reveal">
-                        <div class="project-tags">
-                            <span class="project-tag">Python</span>
-                            <span class="project-tag">OpenCV</span>
-                            <span class="project-tag">Raspberry Pi</span>
-                            <span class="project-tag">Multiprocessing</span>
-                            <span class="project-tag">Robotics</span>
-                        </div>
-                        <h3>Vision-Based Autonomous Robot with OS-Level Multi-Process Scheduling</h3>
-                        <ul>
-                            <li>Built a Raspberry Pi autonomous robot that navigates using computer vision, ultrasonic sensing, and L298N motor control while demonstrating operating system concepts in hardware.</li>
-                            <li>Implemented six concurrent worker processes (camera, vision, ultrasonic, decision, motor, audio) with queue-based IPC, bounded queues, and graceful shutdown.</li>
-                            <li>Combined OpenCV scene analysis with optional YOLO detection; ultrasonic safety overrides vision-based navigation when obstacles are detected.</li>
-                            <li>Added a real-time monitoring dashboard, configurable GPIO settings, and modular hardware abstraction for camera, motors, and sensors.</li>
-                        </ul>
-                        <div class="project-actions">
-                            <a href="https://github.com/Mukesh-SCS/vision-os-robot_26" class="btn btn-sm btn-secondary" target="_blank" rel="noopener noreferrer" aria-label="View vision-os-robot_26 on GitHub">
-                                <i class="fab fa-github" aria-hidden="true"></i> GitHub
-                            </a>
-                        </div>
-                    </article>
-
-                    <article class="project-card reveal">
-                        <div class="project-tags">
-                            <span class="project-tag">C</span>
-                            <span class="project-tag">Embedded</span>
-                            <span class="project-tag">CAN</span>
-                            <span class="project-tag">J1939</span>
-                        </div>
-                        <h3>Embedded32 – Open Automotive Embedded OS and J1939 Simulation Platform</h3>
-                        <ul>
-                            <li>Developed an open embedded platform for CAN and SAE J1939 simulation and diagnostics.</li>
-                            <li>Implemented scheduler, timers, message bus, diagnostics, and networking modules.</li>
-                            <li>Built transport protocol support including BAM and RTS/CTS communication.</li>
-                            <li>Developed ECU simulation tools and automated testing utilities.</li>
-                        </ul>
-                        <div class="project-actions">
-                            <a href="https://github.com/Mukesh-SCS/Embedded32.git" class="btn btn-sm btn-secondary" target="_blank" rel="noopener noreferrer" aria-label="View Mukesh-SCS on GitHub">
-                                <i class="fab fa-github" aria-hidden="true"></i> GitHub
-                            </a>
-                        </div>
-                    </article>
-
-                    <article class="project-card reveal">
-                        <div class="project-tags">
-                            <span class="project-tag">PyTorch</span>
-                            <span class="project-tag">Computer Vision</span>
-                            <span class="project-tag">Robotics</span>
-                            <span class="project-tag">VLA</span>
-                        </div>
-                        <h3>Repair2Skill – Vision-Language-Action Robotic Repair Framework</h3>
-                        <ul>
-                            <li>Developed a robotic repair framework integrating vision, language reasoning, and manipulation planning.</li>
-                            <li>Built synthetic repair datasets and perception pipelines for damaged furniture detection.</li>
-                            <li>Integrated robotic simulation workflows for repair task execution and evaluation.</li>
-                        </ul>
-                        <div class="project-actions">
-                            <a href="https://github.com/Mukesh-SCS/Repair2Skill.git" class="btn btn-sm btn-secondary" target="_blank" rel="noopener noreferrer" aria-label="View Mukesh-SCS on GitHub">
-                                <i class="fab fa-github" aria-hidden="true"></i> GitHub
-                            </a>
-                        </div>
-                    </article>
-
-                    <article class="project-card reveal">
-                        <div class="project-tags">
-                            <span class="project-tag">Python</span>
-                            <span class="project-tag">Flask</span>
-                            <span class="project-tag">ML</span>
-                        </div>
-                        <h3>AI Recipe Recommendation System</h3>
-                        <ul>
-                            <li>Built a recommendation engine using TF-IDF and cosine similarity for ingredient-based recipe matching.</li>
-                            <li>Developed REST APIs using Flask for recommendation serving and dataset processing.</li>
-                        </ul>
-                        <div class="project-actions">
-                            <a href="https://github.com/Mukesh-SCS/SWE_FoodFusion.git" class="btn btn-sm btn-secondary" target="_blank" rel="noopener noreferrer" aria-label="View Mukesh-SCS on GitHub">
-                                <i class="fab fa-github" aria-hidden="true"></i> GitHub
-                            </a>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- Certifications -->
-        <section id="certifications" aria-labelledby="certifications-heading">
-            <div class="container">
-                <header class="section-header reveal">
-                    <span class="section-label">Credentials</span>
-                    <h2 class="section-title" id="certifications-heading">Certifications</h2>
-                </header>
-                <div class="cert-grid reveal">
-                    <div class="cert-card">
-                        <div class="cert-icon" aria-hidden="true"><i class="fas fa-shield-halved"></i></div>
-                        <span class="cert-name">Google Cybersecurity Certificate</span>
-                    </div>
-                    <div class="cert-card">
-                        <div class="cert-icon" aria-hidden="true"><i class="fas fa-lock"></i></div>
-                        <span class="cert-name">CompTIA Security+</span>
-                        <span class="cert-status">In Progress</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact -->
-        <section id="contact" class="contact-section" aria-labelledby="contact-heading">
-            <div class="container">
-                <header class="section-header reveal">
-                    <span class="section-label">Get in touch</span>
-                    <h2 class="section-title" id="contact-heading">Contact</h2>
-                </header>
-                <div class="contact-grid reveal">
-                    <a href="mailto:mtripat1@students.towson.edu" class="contact-card">
-                        <i class="fas fa-envelope" aria-hidden="true"></i>
-                        <div>
-                            <p class="contact-label">Email</p>
-                            <p class="contact-value">mtripat1@students.towson.edu</p>
-                        </div>
-                    </a>
-                    <a href="tel:+16087789107" class="contact-card">
-                        <i class="fas fa-phone" aria-hidden="true"></i>
-                        <div>
-                            <p class="contact-label">Phone</p>
-                            <p class="contact-value">608-778-9107</p>
-                        </div>
-                    </a>
-                    <a href="https://www.linkedin.com/in/mukesh-mani-tripathi" class="contact-card" target="_blank" rel="noopener noreferrer">
-                        <i class="fab fa-linkedin" aria-hidden="true"></i>
-                        <div>
-                            <p class="contact-label">LinkedIn</p>
-                            <p class="contact-value">mukesh-mani-tripathi</p>
-                        </div>
-                    </a>
-                    <a href="https://github.com/Mukesh-SCS" class="contact-card" target="_blank" rel="noopener noreferrer">
-                        <i class="fab fa-github" aria-hidden="true"></i>
-                        <div>
-                            <p class="contact-label">GitHub</p>
-                            <p class="contact-value">Mukesh-SCS</p>
-                        </div>
-                    </a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <p>&copy; <span id="year"></span> Mukesh Mani Tripathi. All rights reserved.</p>
-    </footer>
-
-    <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">
-        <i class="fas fa-arrow-up" aria-hidden="true"></i>
-    </button>
-
-    <script>
-        (function () {
-            'use strict';
-
-            /* Theme */
-            const html = document.documentElement;
-            const themeToggle = document.getElementById('themeToggle');
-            const themeIcon = document.getElementById('themeIcon');
-            const storedTheme = localStorage.getItem('theme');
-
-            function applyTheme(theme) {
-                html.setAttribute('data-theme', theme);
-                const isDark = theme === 'dark';
-                themeIcon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
-                themeToggle.setAttribute('aria-pressed', String(isDark));
-                themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
-            }
-
-            if (storedTheme === 'dark' || storedTheme === 'light') {
-                applyTheme(storedTheme);
-            } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-                applyTheme('dark');
-            }
-
-            themeToggle.addEventListener('click', function () {
-                const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-                applyTheme(next);
-                localStorage.setItem('theme', next);
-            });
-
-            /* Mobile menu */
-            const menuToggle = document.getElementById('menuToggle');
-            const navLinks = document.getElementById('navLinks');
-            const navLinkItems = navLinks.querySelectorAll('.nav-link');
-
-            function closeMenu() {
-                navLinks.classList.remove('open');
-                menuToggle.setAttribute('aria-expanded', 'false');
-                menuToggle.setAttribute('aria-label', 'Open menu');
-                menuToggle.querySelector('i').className = 'fas fa-bars';
-            }
-
-            menuToggle.addEventListener('click', function () {
-                const isOpen = navLinks.classList.toggle('open');
-                menuToggle.setAttribute('aria-expanded', String(isOpen));
-                menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
-                menuToggle.querySelector('i').className = isOpen ? 'fas fa-times' : 'fas fa-bars';
-            });
-
-            navLinkItems.forEach(function (link) {
-                link.addEventListener('click', closeMenu);
-            });
-
-            /* Scroll progress */
-            const scrollProgress = document.getElementById('scrollProgress');
-
-            function updateScrollProgress() {
-                const scrollTop = window.scrollY;
-                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-                const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-                scrollProgress.style.width = progress + '%';
-                scrollProgress.setAttribute('aria-valuenow', Math.round(progress));
-            }
-
-            /* Back to top */
-            const backToTop = document.getElementById('backToTop');
-
-            function updateBackToTop() {
-                if (window.scrollY > 400) {
-                    backToTop.classList.add('visible');
-                } else {
-                    backToTop.classList.remove('visible');
-                }
-            }
-
-            backToTop.addEventListener('click', function () {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            });
-
-            /* Active nav link on scroll */
-            const sections = document.querySelectorAll('section[id]');
-
-            function setActiveNav() {
-                const scrollPos = window.scrollY + 120;
-                let current = 'home';
-
-                sections.forEach(function (section) {
-                    if (section.offsetTop <= scrollPos) {
-                        current = section.getAttribute('id');
-                    }
-                });
-
-                navLinkItems.forEach(function (link) {
-                    const href = link.getAttribute('href').slice(1);
-                    link.classList.toggle('active', href === current);
-                });
-            }
-
-            /* IntersectionObserver reveal */
-            const revealEls = document.querySelectorAll('.reveal');
-            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-            if (!prefersReducedMotion && 'IntersectionObserver' in window) {
-                const revealObserver = new IntersectionObserver(function (entries) {
-                    entries.forEach(function (entry) {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add('visible');
-                            revealObserver.unobserve(entry.target);
-                        }
-                    });
-                }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-                revealEls.forEach(function (el) {
-                    revealObserver.observe(el);
-                });
-            } else {
-                revealEls.forEach(function (el) {
-                    el.classList.add('visible');
-                });
-            }
-
-            /* Skills filter */
-            const filterBtns = document.querySelectorAll('.filter-btn');
-            const skillBadges = document.querySelectorAll('.skill-badge');
-
-            filterBtns.forEach(function (btn) {
-                btn.addEventListener('click', function () {
-                    const filter = btn.getAttribute('data-filter');
-
-                    filterBtns.forEach(function (b) {
-                        const active = b === btn;
-                        b.classList.toggle('active', active);
-                        b.setAttribute('aria-selected', String(active));
-                    });
-
-                    document.getElementById('skillsGrid').setAttribute('data-active-filter', filter);
-
-                    skillBadges.forEach(function (badge) {
-                        const category = badge.getAttribute('data-category');
-                        const show = filter === 'all' || category === filter;
-                        badge.classList.toggle('hidden', !show);
-                    });
-                });
-            });
-
-            /* Footer year */
-            document.getElementById('year').textContent = new Date().getFullYear();
-
-            /* Scroll listeners */
-            let ticking = false;
-            window.addEventListener('scroll', function () {
-                if (!ticking) {
-                    window.requestAnimationFrame(function () {
-                        updateScrollProgress();
-                        updateBackToTop();
-                        setActiveNav();
-                        ticking = false;
-                    });
-                    ticking = true;
-                }
-            }, { passive: true });
-
-            updateScrollProgress();
-            updateBackToTop();
-            setActiveNav();
-        })();
-    </script>
+        <div class="social">
+          <a href="https://github.com/Mukesh-SCS"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+          <a href="https://scholar.google.com/citations?user=SgRFtpcAAAAJ&amp;hl=en"><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg>Google Scholar</a>
+          <a href="https://www.linkedin.com/in/mukesh-mani-tripathi/"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
+        </div>
+      </div>
+      <div class="art" aria-hidden="true">
+        <img fetchpriority="high" src="assets/manipulator.webp" alt="" width="1536" height="1024">
+      </div>
+    </div>
+  </section>
+  <section id="research" class="section" aria-labelledby="research-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="research-title">Selected research</h2>
+        <a class="textlink" href="#publications"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>All publications</a>
+      </div>
+      <div class="features">
+        <article class="feature" id="repair2skill">
+          <div class="media a" aria-hidden="true"></div>
+          <div class="feature-body">
+            <p class="meta">Robotics <span>/</span> AAAI Symposium 2026</p>
+            <h3>Repair2Skill</h3>
+            <p>Which parts should a robot remove first to replace a broken chair leg?</p>
+            <details class="study">
+              <summary>Read study summary <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+              <div class="story">
+                <h4>Planning a repair</h4>
+                <p>I built a pipeline that detects damaged furniture parts, maps their dependencies, and asks a language model to plan the repair using a fixed set of actions.</p>
+                <h4>What we measured</h4>
+                <p>Our detector trained on synthetic damage reached 76.8% mean average precision on real images. We checked action order and dependencies in PyBullet. Physical manipulation and contact forces remain open questions.</p>
+                <div class="links"><a class="button primary" href="https://doi.org/10.1609/aaaiss.v8i1.42525">Read paper</a><a class="button outline" href="https://github.com/Mukesh-SCS/Repair2Skill">GitHub</a></div>
+              </div>
+            </details>
+          </div>
+        </article>
+        <article class="feature" id="abs-rlm">
+          <div class="media b" aria-hidden="true"></div>
+          <div class="feature-body">
+            <p class="meta">AI systems <span>/</span> AIAI 2026</p>
+            <h3>ABS-RLM</h3>
+            <p>Can a language model run several tasks at once and still stay within budget?</p>
+            <details class="study">
+              <summary>Read study summary <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+              <div class="story">
+                <h4>Running independent calls together</h4>
+                <p>I built a runtime for recursive language models. It schedules independent calls concurrently, sets limits on tokens and cost, and runs generated code in a sandbox.</p>
+                <h4>Cost and latency</h4>
+                <p>In my evaluation, cost variance fell by up to 69% compared with sequential execution. The runtime also shortened the slowest requests. Task performance remained comparable when budgets were less restrictive.</p>
+                <div class="links"><a class="button primary" href="https://doi.org/10.1007/978-3-032-30801-6_3">Read paper</a><a class="button outline" href="https://github.com/Mukesh-SCS/rlm-async">GitHub</a></div>
+              </div>
+            </details>
+          </div>
+        </article>
+        <article class="feature" id="agentshield">
+          <div class="media c" aria-hidden="true"></div>
+          <div class="feature-body">
+            <p class="meta">AI security <span>/</span> CSTA 2026</p>
+            <h3>AgentShield</h3>
+            <p>How can software tell whether an AI agent has permission to take an action?</p>
+            <details class="study">
+              <summary>Read study summary <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+              <div class="story">
+                <h4>Runtime authorization</h4>
+                <p>Bassam Zahran and I studied whether an agent can stay within the permissions of the original request when it encounters instructions in external content.</p>
+                <h4>Checking each action</h4>
+                <p>AgentShield compares every proposed tool call with the task, allowed resources, intended recipient and requested content before it runs. Our evaluation studied the trade-off between blocking unauthorized actions and interrupting legitimate work.</p>
+                <div class="links"><a class="button primary" href="https://emergingtechnet.org/CSTA2026/program.php">CSTA program</a><a class="button outline" href="mailto:tripathimukeshmani@outlook.com?subject=AgentShield%20paper">Ask about the paper</a></div>
+              </div>
+            </details>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- Publications -->
+  <section id="publications" class="section ruled" aria-labelledby="paper-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="paper-title">Publications</h2>
+        <a class="textlink" href="https://scholar.google.com/citations?user=SgRFtpcAAAAJ&amp;hl=en"><svg aria-hidden="true" class="icon"><use href="#i-cap"/></svg>Google Scholar</a>
+      </div>
+      <div class="filters js-only" role="group" aria-label="Filter publications">
+        <button data-filter="all" aria-pressed="true">All</button>
+        <button data-filter="published" aria-pressed="false">Published</button>
+        <button data-filter="accepted" aria-pressed="false">Accepted</button>
+        <button data-filter="preprint" aria-pressed="false">With preprint</button>
+      </div>
+      <p class="sr" id="result-count" aria-live="polite"></p>
+      <div class="papers">
+        <article class="paper" data-kind="published preprint">
+          <div class="venue"><span>AAAI Symposium</span> 2026</div>
+          <div>
+            <h3><a href="https://doi.org/10.1609/aaaiss.v8i1.42525">Repair2Skill: A Vision–Language–Action Framework for Robotic Furniture Repair</a></h3>
+            <p><strong>Mukesh Mani Tripathi</strong>, Huang Xin, Qingqing Li</p>
+            <p class="reference">Proceedings of the AAAI Symposium Series, 8(1), 109–117</p>
+            <div class="refs"><a href="https://doi.org/10.1609/aaaiss.v8i1.42525">Paper</a><a href="https://arxiv.org/abs/2612.04796">arXiv</a><a href="https://github.com/Mukesh-SCS/Repair2Skill">GitHub</a><button class="cite js-only"><svg aria-hidden="true" class="icon"><use href="#i-copy"/></svg>Cite</button></div>
+            <template><pre>@article{tripathi2026repair2skill,
+  title = {{Repair2Skill}: A Vision–Language–Action Framework for Robotic Furniture Repair},
+  author = {Tripathi, Mukesh Mani and Xin, Huang and Li, Qingqing},
+  journal = {Proceedings of the AAAI Symposium Series},
+  volume = {8},
+  number = {1},
+  pages = {109--117},
+  year = {2026},
+  doi = {10.1609/aaaiss.v8i1.42525}
+}</pre></template>
+          </div>
+        </article>
+        <article class="paper" data-kind="published">
+          <div class="venue"><span>AIAI</span> 2026</div>
+          <div>
+            <h3><a href="https://doi.org/10.1007/978-3-032-30801-6_3">Async Budgeted Sandbox Runtime for Recursive Language Models: Improving Reliability, Cost Stability, and Safety</a></h3>
+            <p><strong>Mukesh Mani Tripathi</strong></p>
+            <p class="reference">Springer, IFIP AICT 793 (2027), 33–46. First online July 2026.</p>
+            <div class="refs"><a href="https://doi.org/10.1007/978-3-032-30801-6_3">Paper</a><a href="https://github.com/Mukesh-SCS/rlm-async">GitHub</a><button class="cite js-only"><svg aria-hidden="true" class="icon"><use href="#i-copy"/></svg>Cite</button></div>
+            <template><pre>@inproceedings{tripathi2027async,
+  title = {Async Budgeted Sandbox Runtime for Recursive Language Models: Improving Reliability, Cost Stability, and Safety},
+  author = {Tripathi, Mukesh Mani},
+  booktitle = {Artificial Intelligence Applications and Innovations, AIAI 2026},
+  series = {IFIP Advances in Information and Communication Technology},
+  publisher = {Springer},
+  volume = {793},
+  pages = {33--46},
+  year = {2027},
+  doi = {10.1007/978-3-032-30801-6_3}
+}</pre></template>
+          </div>
+        </article>
+        <article class="paper" data-kind="published preprint">
+          <div class="venue"><span>IEEE/ACIS SERA</span> 2026</div>
+          <div>
+            <h3><a href="https://doi.org/10.1109/SERA69989.2026.11618608">Prompt Injection as a Systemic Vulnerability in LLM-Based Tools: Threat Models, Empirical Analysis, and Mitigation Strategies</a></h3>
+            <p><strong>Mukesh Mani Tripathi</strong>, Damodar Dhital, Himal Aryal</p>
+            <p class="reference">24th International Conference on Software Engineering Research, Management and Applications, 291–296</p>
+            <div class="refs"><a href="https://doi.org/10.1109/SERA69989.2026.11618608">Paper</a><a href="https://arxiv.org/abs/2612.04847">arXiv</a><a href="https://github.com/Mukesh-SCS/prompt-injection-benchmark">GitHub</a><button class="cite js-only"><svg aria-hidden="true" class="icon"><use href="#i-copy"/></svg>Cite</button></div>
+            <template><pre>@inproceedings{tripathi2026prompt,
+  author = {Tripathi, Mukesh Mani and Dhital, Damodar and Aryal, Himal},
+  title = {Prompt Injection as a Systemic Vulnerability in {LLM}-Based Tools: Threat Models, Empirical Analysis, and Mitigation Strategies},
+  booktitle = {2026 IEEE/ACIS 24th International Conference on Software Engineering Research, Management and Applications (SERA)},
+  pages = {291--296},
+  year = {2026},
+  doi = {10.1109/SERA69989.2026.11618608}
+}</pre></template>
+          </div>
+        </article>
+        <article class="paper" data-kind="accepted">
+          <div class="venue"><span>CSTA</span> 2026</div>
+          <div>
+            <h3><a href="https://emergingtechnet.org/CSTA2026/program.php">AgentShield: Runtime Authorization Against Indirect Prompt Injection in Tool-Using LLM Agents</a></h3>
+            <p><strong>Mukesh Mani Tripathi</strong>, Bassam Zahran</p>
+            <p class="reference">Accepted conference paper, session TS-19.</p>
+            <div class="refs"><a href="https://emergingtechnet.org/CSTA2026/program.php">CSTA program</a><button class="cite js-only"><svg aria-hidden="true" class="icon"><use href="#i-copy"/></svg>Cite</button></div>
+            <template><pre>@unpublished{tripathi2026agentshield,
+  title = {{AgentShield}: Runtime Authorization Against Indirect Prompt Injection in Tool-Using {LLM} Agents},
+  author = {Tripathi, Mukesh Mani and Zahran, Bassam},
+  note = {Accepted at the International Conference on Cybersecurity Systems, Technologies and Applications (CSTA)},
+  year = {2026}
+}</pre></template>
+          </div>
+        </article>
+        <article class="paper" data-kind="accepted preprint">
+          <div class="venue"><span>CSTA</span> 2026</div>
+          <div>
+            <h3><a href="https://arxiv.org/abs/2612.04853">Beyond Artifact Fidelity: Measuring Epistemic Drift in LLM-Assisted Digital Forensics</a></h3>
+            <p>Damodar Dhital, Himal Aryal, Abishek Pokhrel, <strong>Mukesh Mani Tripathi</strong></p>
+            <p class="reference">Accepted conference paper, session TS-10. Preprint on arXiv, December 2026.</p>
+            <div class="refs"><a href="https://arxiv.org/abs/2612.04853">arXiv</a><a href="https://emergingtechnet.org/CSTA2026/program.php">CSTA program</a><button class="cite js-only"><svg aria-hidden="true" class="icon"><use href="#i-copy"/></svg>Cite</button></div>
+            <template><pre>@misc{dhital2026beyond,
+  author = {Dhital, Damodar and Aryal, Himal and Pokhrel, Abishek and Tripathi, Mukesh Mani},
+  title = {Beyond Artifact Fidelity: Measuring Epistemic Drift in {LLM}-Assisted Digital Forensics},
+  eprint = {2612.04853},
+  archivePrefix = {arXiv},
+  year = {2026},
+  url = {https://arxiv.org/abs/2612.04853}
+}</pre></template>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="experience" class="section ruled" aria-labelledby="experience-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="experience-title">Experience</h2>
+        <a class="textlink" href="tripathimukeshmani_resume.pdf"><svg aria-hidden="true" class="icon"><use href="#i-paper"/></svg>View resume</a>
+      </div>
+      <div class="columns">
+        <div class="timeline">
+          <article>
+            <p class="date">Jan 2025 – Present</p>
+            <h3>Research Assistant</h3>
+            <p class="org">Towson University, School of Emerging Technologies</p>
+            <p>I develop perception and planning methods for robotic furniture repair, from synthetic training data to simulation.</p>
+          </article>
+          <article>
+            <p class="date">Aug 2026 – Present</p>
+            <h3>Graduate Assistant</h3>
+            <p class="org">Towson University, Computer and Information Sciences</p>
+            <p>I help students debug code and work through assignments, prepare course materials, and support assessment.</p>
+          </article>
+          <article>
+            <p class="date">May 2026 – Aug 2026</p>
+            <h3>Application Development Intern</h3>
+            <p class="org">Erewhon Life Sciences</p>
+            <p>I implemented and tested healthcare application features, investigated defects, and reviewed fixes with the development team.</p>
+          </article>
+          <article>
+            <p class="date">Jun 2023 – Dec 2024</p>
+            <h3>Embedded Software Engineer</h3>
+            <p class="org">RFA Engineering, working with John Deere</p>
+            <p>I implemented blade and grade controls and IMU calibration for construction machinery. I tested controllers on simulators and hardware-in-the-loop rigs.</p>
+          </article>
+        </div>
+        <div class="background">
+          <div id="education">
+            <h3>Education</h3>
+            <p><strong>M.S. in Computer Science, Cybersecurity</strong>Towson University<br>Expected May 2027</p>
+            <p><strong>B.S. in Computer Science</strong>University of Wisconsin–Platteville, 2023</p>
+            <p><strong>Associate of Science</strong>North Lake College, 2021</p>
+          </div>
+          <div id="community">
+            <h3>Community</h3>
+            <p>I organize Google Developer Groups on Campus at Towson University. Our workshops include building a first AI agent with Google’s Agent Development Kit.</p>
+          </div>
+          <details id="skills">
+            <summary>Technical skills<svg aria-hidden="true" class="icon"><use href="#i-plus"/></svg></summary>
+            <p><strong>Robotics and vision</strong>Python, PyTorch, OpenCV, object detection, PyBullet</p>
+            <p><strong>Embedded software</strong>C, C++, MATLAB, Simulink, CAN, SAE J1939, SPI, I²C</p>
+            <p><strong>Software engineering</strong>Java, Spring Boot, PostgreSQL, FastAPI, Docker, Linux, Git, CMake, Jenkins, GitHub Actions</p>
+          </details>
+          <details id="certifications">
+            <summary>Certification<svg aria-hidden="true" class="icon"><use href="#i-plus"/></svg></summary>
+            <p>Google Cybersecurity Certificate</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="contact" class="section ruled" aria-labelledby="contact-title">
+    <div class="wrap">
+      <p class="kicker">Contact</p>
+      <h2 id="contact-title">Get in touch<span>.</span></h2>
+      <p>Have a research question, a collaboration in mind, or an engineering role to discuss?</p>
+      <div class="mail"><a href="mailto:tripathimukeshmani@outlook.com">tripathimukeshmani@outlook.com</a><button class="icon-button js-only" id="copy-mail" aria-label="Copy email address" title="Copy email address"><svg aria-hidden="true" class="icon"><use href="#i-copy"/></svg></button></div>
+      <div class="social">
+        <a href="https://github.com/Mukesh-SCS"><svg aria-hidden="true" class="icon"><use href="#i-github"/></svg>GitHub</a>
+        <a href="https://scholar.google.com/citations?user=SgRFtpcAAAAJ&amp;hl=en"><svg aria-hidden="true" class="icon"><use href="#i-cap"/></svg>Google Scholar</a>
+        <a href="https://www.linkedin.com/in/mukesh-mani-tripathi/"><svg aria-hidden="true" class="icon"><use href="#i-linkedin"/></svg>LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Mukesh Mani Tripathi</span>
+    <span class="credit">Research images are AI-generated illustrations.</span>
+    <a href="#home">Back to top</a>
+  </div>
+</footer>
+<dialog aria-labelledby="dialog-title">
+  <div class="dialog-inner">
+    <div class="dialog-top"><h2 id="dialog-title"></h2><button class="icon-button" id="close" aria-label="Close dialog"><svg aria-hidden="true" class="icon"><use href="#i-close"/></svg></button></div>
+    <div id="dialog-content"></div>
+    <p role="status" id="copy-status"></p>
+  </div>
+</dialog>
+<div role="status" id="notice"></div>
 </body>
 </html>
